@@ -10,7 +10,7 @@ use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 use yii\captcha\Captcha;
 
-$this->title = 'Contact us';
+$this->title = 'Contacte-nos';
 $this->params['breadcrumbs'][] = $this->title;
 $this->params['meta_description'] = 'Get in touch with us. Send us a message using the contact form.';
 $this->params['meta_keywords'] = 'yii, yii2, contact, support, feedback';
@@ -38,10 +38,10 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     </div>
                     <div>
                         <h2 class="fw-bold mb-3 login-brand-title">
-                            Get In<br>Touch
+                            Entre em<br>contacto<br> connosco
                         </h2>
                         <p class="opacity-75 mb-0 login-brand-text">
-                            Have a question or business inquiry? We would love to hear from you.
+                            Tem alguma questão? Teríamos todo o gosto em ajudar.
                         </p>
                     </div>
                 </div>
@@ -62,7 +62,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             ) ?>
                         </div>
                         <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Fill out the form below and we will get back to you</p>
+                        <p class="text-body-secondary small">Preencha o formulário abaixo e para uma obter resposta</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
@@ -74,10 +74,10 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'template' => sprintf($htmlIcon, '&#128100;'),
                                 'inputOptions' => [
                                     'class' => 'form-control',
-                                    'placeholder' => 'Name',
+                                    'placeholder' => 'Nome',
                                     'autofocus' => true,
                                 ],
-                            ])->label('Your Name', $labelOptions) ?>
+                            ])->label('Seu Nome', $labelOptions) ?>
                         </div>
 
                         <div class="col-sm-6 mb-3">
@@ -86,9 +86,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'template' => sprintf($htmlIcon, '&#9993;'),
                                 'inputOptions' => [
                                     'class' => 'form-control',
-                                    'placeholder' => 'email@example.com',
+                                    'placeholder' => 'email@exemplo.com',
                                 ],
-                            ])->label('Your Email', $labelOptions) ?>
+                            ])->label('Seu Email', $labelOptions) ?>
                         </div>
                     </div>
 
@@ -98,9 +98,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             'template' => sprintf($htmlIcon, '&#128172;'),
                             'inputOptions' => [
                                 'class' => 'form-control',
-                                'placeholder' => 'Subject',
+                                'placeholder' => 'Assunto',
                             ],
-                        ])->label('Subject', $labelOptions) ?>
+                        ])->label('Assunto', $labelOptions) ?>
                     </div>
 
                     <div class="mb-3">
@@ -109,9 +109,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             'template' => '{label}{input}{error}{hint}',
                             'inputOptions' => [
                                 'class' => 'form-control',
-                                'placeholder' => 'Your message...',
+                                'placeholder' => 'A sua mensagem...',
                             ],
-                        ])->textarea()->label('Message', $labelOptions) ?>
+                        ])->textarea()->label('Mensagem', $labelOptions) ?>
                     </div>
 
                     <div class="d-flex align-items-center gap-3 flex-wrap">
@@ -124,7 +124,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         ]) ?>
 
                         <?= Html::submitButton(
-                            'Submit',
+                            'Submeter',
                             [
                                 'class' => 'btn login-btn text-white px-4 ms-auto',
                                 'name' => 'contact-button',

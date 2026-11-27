@@ -480,3 +480,6 @@ git commit -m "Adicionada página de perfil"
 
 git push origin main
 ```
+// proteger acesso e bloquear login
+// apagar campo ativo e inves disso passar o status para 0 na BD
+//alterar e adiconar 4 permissoes para cada role
