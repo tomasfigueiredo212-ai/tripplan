@@ -41,6 +41,8 @@ $items = [
     ],
     [
         'label' => 'Perfil',
+        'url' => ['/site/perfil'],
+        'visible' => !Yii::$app->user->isGuest,
         
     ],
     [

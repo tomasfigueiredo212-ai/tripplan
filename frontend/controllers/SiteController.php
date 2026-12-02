@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use common\models\LoginForm;
+use common\models\Cliente;
 use frontend\models\ContactForm;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResendVerificationEmailForm;
@@ -303,4 +304,44 @@ class SiteController extends Controller
             'model' => $model,
         ]);
     }
+    public function actionPerfil()
+    {
+        
+    $cliente = Cliente::findOne([
+        'user_id' => Yii::$app->user->id
+    ]);
+
+    if (!$cliente) {
+    $cliente = new Cliente();
+    $cliente->user_id = $user->id;
+
+    $cliente->nome = $user->username;
+    $cliente->email = $user->email;
+
+    $cliente->save(false);
+    }
+
+    if ($cliente->load(Yii::$app->request->post())) {
+
+    $cliente->nome = Yii::$app->user->identity->username;
+    $cliente->email = Yii::$app->user->identity->email;
+
+    if ($cliente->save()) {
+
+        Yii::$app->session->setFlash(
+            'success',
+            'Perfil atualizado com sucesso.'
+        );
+
+        return $this->refresh();
+    }
+    }
+
+    return $this->render('perfil', [
+        'cliente' => $cliente,
+    ]);
+    }
+
+
+    
 }

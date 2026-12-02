@@ -8,6 +8,7 @@ use common\models\User;
 use Yii;
 use yii\base\Model;
 use yii\mail\MailerInterface;
+use common\models\Cliente;
 
 /**
  * Signup form
@@ -66,9 +67,17 @@ class SignupForm extends Model
 
             $auth = Yii::$app->authManager;
 
-            $cliente = $auth->getRole('cliente');
+            $clienteRole = $auth->getRole('cliente');
 
-            $auth->assign($cliente, $user->id);
+            $auth->assign($clienteRole, $user->id);
+
+            $cliente = new Cliente();
+
+            $cliente->user_id = $user->id;
+            $cliente->nome = $user->username;
+            $cliente->email = $user->email;
+
+            $cliente->save(false);
 
             return $this->sendEmail(
                 $mailer,
